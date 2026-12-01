@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+<?php
+include "./includes/db.php";
+$id = $_GET['id'];
+$products = $pdo->query("SELECT * FROM products where id = $id")->fetch();
+echo "Er staan " . count($products) . " producten in de database.";
+?>
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
