@@ -18,24 +18,26 @@ echo "Er staan " . count($products) . " producten in de database.";?>
     <!-- titel -->
     <header>
         <a href="index.php">
-            <img src="Images/Logo.png" alt="Logo" width="75" height="75">
+            <img src="Images/logo.png" alt="Logo" width="75" height="75">
         </a>
         <h1>ZiektenSpot</h1>
     </header>
 
 
      <div id="content">
-        <!-- producten -->
-    <?php foreach ($products as $product) { ?>
-        <div class="image">
-            <a href="kanker.php">
-                <img src="Images/Kanker.jpeg" alt="Kanker" width="300" height="200">
-                <span class="naam">Kanker</span>
-                <span class="prijs">€20</span>
+    <!-- producten -->
+    <div class="image">
+        <?php foreach ($products as $product) { ?>
+            <a href="detail.php?id=<?php echo $product['id']; ?>">
+                <img src="Images/<?php echo htmlspecialchars($product['image']); ?>.jpeg"
+                alt="<?php echo htmlspecialchars($product['name']); ?>">
+                <span class="naam"><?php echo htmlspecialchars($product['name']); ?></span>
+                <span class="prijs">&euro; <?php echo htmlspecialchars($product['price']); ?></span>
             </a>
-        </div>
-    
-        <!-- informatie -->
+        <?php } ?>
+    </div>
+
+<!-- informatie -->
         <div class="informatie">
             <h3>Over onze ziekten</h3>
             <ol>

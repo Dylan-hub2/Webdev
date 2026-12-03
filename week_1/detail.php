@@ -1,47 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
 include "./includes/db.php";
-$id = $_GET['id'];
-$products = $pdo->query("SELECT * FROM products where id = $id")->fetch();
-echo "Er staan " . count($products) . " producten in de database.";
-?>
 
+$id = $_GET['id'] ?? null;
+
+$stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
+
+if (!$product) {
+    http_response_code(404);
+    echo "Product niet gevonden.";
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="nl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kanker</title>
+    <title><?php echo htmlspecialchars($product['name']); ?> - ZiektenSpot</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<header>
-    <a href="index.php">
-        <img src="Images/logo.png" width="75" height="75" alt="Logo">
-    </a>
-    <h1> Kanker: €20</h1>
-</header>
+
 <body>
-<div class="tekst">
-    
-    <img src="Images/Kanker.jpeg" width="300" height="200" alt="Kanker">
-    
-    <h2> Symptomen </h2>
-    
-    <ul>
-        <li>Spierstijfheid</li>
-        <li>Spasmen</li>
-        <li>Moeite met slikken</li>
-        <li>Koorts</li>
-        <li>Zweten</li>
-        <li>Verhoogde hartslag</li>
-    </ul>
-    
-    <ul>
+    <header>
+        <a href="index.php">
+            <img src="Images/logo.png" width="75" height="75" alt="Logo">
+        </a>
+        <h1><?php echo htmlspecialchars($product['name']); ?>: &euro;<?php echo htmlspecialchars($product['price']); ?></h1>
+    </header>
+
+    <div id="content">
         <div class="informatie">
-         <ul>
-        <li><a href="index.php">Terug naar de hoofdpagina</a></li>
-        <li><a href="bestellenkanker.php">Bestellen</a></li>
-    </ul>
-</div>
+            <img src="Images/<?php echo htmlspecialchars($product['image']); ?>.jpeg"
+                 width="300" height="200"
+                 alt="<?php echo htmlspecialchars($product['name']); ?>">
+
+            <ul>
+                <li><a href="index.php">Terug naar de hoofdpagina</a></li>
+                <li><a href="bestellen.php?id=<?php echo (int) $product['id']; ?>">Bestellen</a></li>
+            </ul>
+        </div>
+    </div>
 </body>
+
 </html>
