@@ -4,8 +4,7 @@
 <?php
 include "./includes/db.php";
 $products = $pdo->query("SELECT * FROM products")->fetchAll();
-echo "Er staan " . count($products) . " producten in de database.";?>
-
+?>
 
 <head>
     <meta charset="UTF-8">
@@ -14,15 +13,18 @@ echo "Er staan " . count($products) . " producten in de database.";?>
     <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
     <!-- titel -->
     <header>
-        <a href="index.php">
-            <img src="Images/logo.png" alt="Logo" width="75" height="75">
-        </a>
-        <h1>ZiektenSpot</h1>
-    </header>
-
+    <a href="index.php">
+        <img src="Images/logo.png" alt="Logo" width="75" height="75">
+    </a>
+    <h1>ZiektenSpot</h1>
+    <nav>
+        <a href="about.php">Over ons</a>
+    </nav>
+</header>
 
      <div id="content">
     <!-- producten -->

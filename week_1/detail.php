@@ -29,18 +29,26 @@ if (!$product) {
             <img src="Images/logo.png" width="75" height="75" alt="Logo">
         </a>
         <h1><?php echo htmlspecialchars($product['name']); ?>: &euro;<?php echo htmlspecialchars($product['price']); ?></h1>
+        <nav>
+            <a href="about.php">Over ons</a>
+        </nav>
     </header>
 
     <div id="content">
         <div class="informatie">
-            <img src="Images/<?php echo htmlspecialchars($product['image']); ?>.jpeg"
-                 width="300" height="200"
-                 alt="<?php echo htmlspecialchars($product['name']); ?>">
+    <img src="Images/<?php echo htmlspecialchars($product['image']); ?>.jpeg"
+         width="300" height="200"
+         alt="<?php echo htmlspecialchars($product['name']); ?>">
 
-            <ul>
-                <li><a href="index.php">Terug naar de hoofdpagina</a></li>
-                <li><a href="bestellen.php?id=<?php echo (int) $product['id']; ?>">Bestellen</a></li>
-            </ul>
+    <h3>Over <?php echo htmlspecialchars($product['name']); ?></h3>
+    <p><?php echo htmlspecialchars($product['description']); ?></p>
+
+    <ul>
+        <li><a href="index.php">Terug naar de hoofdpagina</a></li>
+        <li><a href="bestellen.php?id=<?php echo (int) $product['id']; ?>">Bestellen</a></li>
+    </ul>
+</div>
+
         </div>
     </div>
 </body>

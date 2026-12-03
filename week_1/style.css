@@ -4,7 +4,7 @@
 }
 
 body {
-    background: #0a0a0a;
+    background: #000000;
     color: #f5f5f5;
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
@@ -146,6 +146,11 @@ header img {
     color: #ffffff;
 }
 
+.informatie {
+    display: flex;
+    flex-direction: column;
+}
+
 /* Small screens */
 @media (max-width: 600px) {
     header h1 {
@@ -155,4 +160,59 @@ header img {
     header img {
         height: 55px;
     }
+}
+.formulier {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 420px;
+    margin-top: 10px;
+}
+
+.formulier label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a0a0a0;
+    margin-top: 8px;
+}
+
+.formulier input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulier input::placeholder {
+    color: #555;
+}
+
+.formulier input:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.formulier button {
+    margin-top: 16px;
+    padding: 12px;
+    background: #ffffff;
+    color: #0a0a0a;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.formulier button:hover {
+    background: #dcdcdc;
+    transform: translateY(-2px);
 }
