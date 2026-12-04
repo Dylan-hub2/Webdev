@@ -20,7 +20,7 @@
             <p>ZiektenSpot is een fictieve webshop, gemaakt als schoolproject. Er wordt niets echt verkocht of betaald.</p>
 
             <h3>Wie zijn wij?</h3>
-            <p>Dit project is gemaakt een student door als onderdeel van de opleiding softwaredevelopment.</p>
+            <p>Dit project is gemaakt door een student als onderdeel van de opleiding softwaredevelopment.</p>
 
             <h3>Wat hebben ik gebruikt?</h3>
             <ul>

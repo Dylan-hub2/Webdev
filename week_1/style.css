@@ -216,3 +216,6 @@ header img {
     background: #dcdcdc;
     transform: translateY(-2px);
 }
+.nav-item:hover {
+    text-decoration: underline;
+}

@@ -22,7 +22,7 @@ $products = $pdo->query("SELECT * FROM products")->fetchAll();
     </a>
     <h1>ZiektenSpot</h1>
     <nav>
-        <a href="about.php">Over ons</a>
+        <div class="nav-item"><a href="about.php">Over ons</a></div>
     </nav>
 </header>
 
